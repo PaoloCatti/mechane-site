@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Sources · Mechane</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+    <nav>
+        <a href="index.html">Mechane</a>
+        <a href="support.html">Support</a>
+        <a href="privacy.html">Privacy</a>
+        <a href="terms.html">Terms</a>
+    </nav>
+
+    <h1>Sources</h1>
+    <p class="meta">Last updated 13 December 2026</p>
+    <p class="lead">Mechane contains two libraries whose licences ask that their source be offered with the app. Both
+    are here, with how Mechane builds them. Every licence is in the app, under Mechane › Acknowledgements on the Mac
+    and at the bottom of the home on the iPhone.</p>
+
+    <h2>Open CASCADE Technology 8.0.1</h2>
+    <p>Mechane for Mac reads STEP files with Open CASCADE Technology, under the GNU Lesser General Public License 2.1
+    with the Open CASCADE exception 1.0. It is linked dynamically, as <code>MechaneSTEP.framework</code> in the app's
+    Frameworks folder, together with Mechane's small reader that calls it.</p>
+    <ul>
+        <li>The library's source: <a href="https://github.com/Open-Cascade-SAS/OCCT/archive/refs/tags/V8_0_1.tar.gz">OCCT
+        V8_0_1</a>, SHA-256 <code>0d6913eae4bcc09a3653ceced6dda1aec11c35a1513d4c06762c9b002092c68a</code>.</li>
+        <li>How Mechane builds the framework: <a href="sources/opencascade.sh">opencascade.sh</a>.</li>
+        <li>Mechane's reader, linked into the framework with the library:
+        <a href="sources/mechane_step.h">mechane_step.h</a> and <a href="sources/mechane_step.cpp">mechane_step.cpp</a>.</li>
+    </ul>
+    <p>You may build the framework with your own changes to the library and put it in place of the app's. macOS then
+    asks for the app to be signed again, for example with <code>codesign --force --deep --sign -</code> on your
+    copy.</p>
+
+    <h2>open62541 1.5.9</h2>
+    <p>Mechane connects to OPC UA servers with open62541, under the Mozilla Public License 2.0, unchanged. It is
+    compiled from the two files its own build generates.</p>
+    <ul>
+        <li>The library's source: <a href="https://github.com/open62541/open62541/archive/refs/tags/v1.5.9.tar.gz">open62541
+        v1.5.9</a>, SHA-256 <code>610aa4db6d4d1a818be128b2889369df3acb9e769aaa18dcc6f4f97e6fbdc9a7</code>.</li>
+        <li>The two files Mechane is built with: <a href="sources/open62541.h">open62541.h</a> and
+        <a href="sources/open62541.c">open62541.c</a>.</li>
+        <li>How they are generated: <a href="sources/open62541.sh">open62541.sh</a>.</li>
+    </ul>
+
+    <p>Questions: <a href="mailto:cattipaolo780@gmail.com">cattipaolo780@gmail.com</a>.</p>
+</main>
+</body>
+</html>
